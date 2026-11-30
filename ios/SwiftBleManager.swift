@@ -497,7 +497,7 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
         }
 
         manager?.scanForPeripherals(
-            withServices: serviceUUIDs,
+            withServices: serviceUUIDs.isEmpty ? nil : serviceUUIDs,
             options: options
         )
 
