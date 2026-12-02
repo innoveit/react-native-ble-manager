@@ -1,4 +1,4 @@
-import { EventSubscription, NativeModules } from 'react-native';
+import { EventSubscription, NativeModules, Platform } from 'react-native';
 import {
   BleScanCallbackType,
   BleScanMatchCount,
@@ -10,6 +10,7 @@ import {
   CompanionScanOptions,
   Peripheral,
   PeripheralInfo,
+  GetConnectedPeripheralsOptions,
   ScanOptions,
   StartOptions,
   EventCallback,
@@ -623,24 +624,33 @@ class BleManager {
    * > This matches to current Android Bluetooth design specification.
    * 
    * @param serviceUUIDs [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
-   * @returns
+   * @param options [iOS only] Pass includeUncached to include newly cached matches on the first service-filtered lookup.
    */
-  getConnectedPeripherals(serviceUUIDs: string[] = []) {
+  getConnectedPeripherals(
+    serviceUUIDs: string[] = [],
+    options: GetConnectedPeripheralsOptions = {}
+  ) {
     return new Promise<Peripheral[]>((fulfill, reject) => {
-      BleManagerModule.getConnectedPeripherals(
-        serviceUUIDs,
-        (error: string | null, result: Peripheral[] | null) => {
-          if (error) {
-            reject(error);
-          } else {
-            if (result) {
-              fulfill(result);
-            } else {
-              fulfill([]);
-            }
-          }
+      const callback = (error: string | null, result: Peripheral[] | null) => {
+        if (error) {
+          reject(error);
+        } else {
+          fulfill(result ?? []);
         }
-      );
+      };
+
+      if (
+        Platform.OS === 'ios' &&
+        options.includeUncached === true &&
+        serviceUUIDs.length > 0
+      ) {
+        BleManagerModule.getConnectedPeripheralsIncludingUncached(
+          serviceUUIDs,
+          callback
+        );
+      } else {
+        BleManagerModule.getConnectedPeripherals(serviceUUIDs, callback);
+      }
     });
   }
 

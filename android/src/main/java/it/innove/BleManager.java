@@ -938,6 +938,12 @@ public class BleManager extends NativeBleManagerSpec {
     }
 
     @Override
+    @ReactMethod
+    public void getConnectedPeripheralsIncludingUncached(ReadableArray serviceUUIDs, Callback callback) {
+        getConnectedPeripherals(serviceUUIDs, callback);
+    }
+
+    @Override
     public void isPeripheralConnected(String deviceUUID, Callback callback) {
         BleLog.d(LOG_TAG, "Checking connection state for: " + deviceUUID);
         Peripheral peripheral = peripherals.get(deviceUUID);

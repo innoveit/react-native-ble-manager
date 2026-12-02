@@ -102,6 +102,11 @@ export interface StartOptions {
   verboseLogging?: boolean;
 }
 
+export interface GetConnectedPeripheralsOptions {
+  /** [iOS only] Include newly cached peripherals when filtering by service UUID. Defaults to false. */
+  includeUncached?: boolean;
+}
+
 export interface ConnectOptions {
   /**
    * [Android only] whether to directly connect to the remote device (false) or to automatically connect as soon as the remote device becomes available (true) ([`Android doc`](<https://developer.android.com/reference/android/bluetooth/BluetoothDevice?hl=en#connectGatt(android.content.Context,%20boolean,%20android.bluetooth.BluetoothGattCallback,%20int,%20int)>))

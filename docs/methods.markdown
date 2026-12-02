@@ -516,7 +516,7 @@ BleManager.retrieveServices("XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX").then(
 
 ---
 
-### getConnectedPeripherals(serviceUUIDs)
+### getConnectedPeripherals(serviceUUIDs, options)
 
 Return the connected peripherals.
 Returns a `Promise` object.
@@ -527,12 +527,19 @@ Returns a `Promise` object.
 
 - `serviceUUIDs` - `String[]` - [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
 
+- `options.includeUncached` - `boolean` - [iOS only] Optional. With a non-empty service UUID list, set this to `true` to return matching system-connected peripherals even if the library has never seen them. The library caches those peripherals so you can pass their IDs to `connect`. Defaults to `false`. An empty service UUID list keeps its existing behavior.
+
 **Examples**
 
 ```js
 BleManager.getConnectedPeripherals([]).then((peripheralsArray) => {
   // Success code
   console.log("Connected peripherals: " + peripheralsArray.length);
+});
+
+// Use a service exposed by your peripheral.
+const peripherals = await BleManager.getConnectedPeripherals(["180D"], {
+  includeUncached: true,
 });
 ```
 

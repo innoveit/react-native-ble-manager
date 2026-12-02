@@ -829,6 +829,21 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
         _ serviceUUIDStrings: [String],
         callback: @escaping RCTResponseSenderBlock
     ) {
+        getConnectedPeripherals(serviceUUIDStrings, includeUncached: false, callback: callback)
+    }
+
+    @objc public func getConnectedPeripheralsIncludingUncached(
+        _ serviceUUIDStrings: [String],
+        callback: @escaping RCTResponseSenderBlock
+    ) {
+        getConnectedPeripherals(serviceUUIDStrings, includeUncached: true, callback: callback)
+    }
+
+    private func getConnectedPeripherals(
+        _ serviceUUIDStrings: [String],
+        includeUncached: Bool,
+        callback: RCTResponseSenderBlock
+    ) {
         SwiftBleManager.log("Get connected peripherals")
         var serviceUUIDs: [CBUUID] = []
 
@@ -866,9 +881,11 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
                     if let peripheral = peripherals[ph.uuidAsString()] {
                         connectedPeripherals.append(peripheral)
                     } else {
-                        peripherals[ph.uuidAsString()] = Peripheral(
-                            peripheral: ph
-                        )
+                        let peripheral = Peripheral(peripheral: ph)
+                        peripherals[ph.uuidAsString()] = peripheral
+                        if includeUncached {
+                            connectedPeripherals.append(peripheral)
+                        }
                     }
                 }
             }
