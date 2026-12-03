@@ -918,7 +918,7 @@ public class BleManager extends NativeBleManagerSpec {
 
     @Override
     @ReactMethod
-    public void getConnectedPeripheralsIncludingUncached(ReadableArray serviceUUIDs, Callback callback) {
+    public void getConnectedPeripheralsNotConnectedLocally(ReadableArray serviceUUIDs, Callback callback) {
         getConnectedPeripherals(serviceUUIDs, callback);
     }
 

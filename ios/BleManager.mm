@@ -88,10 +88,10 @@ RCT_EXPORT_MODULE()
                                   callback:callback];
 }
 
-- (void)getConnectedPeripheralsIncludingUncached:(NSArray *)serviceUUIDStrings
-                                       callback:(RCTResponseSenderBlock)callback {
-    [_swBleManager getConnectedPeripheralsIncludingUncached:serviceUUIDStrings
-                                                  callback:callback];
+- (void)getConnectedPeripheralsNotConnectedLocally:(NSArray *)serviceUUIDStrings
+                                          callback:(RCTResponseSenderBlock)callback {
+    [_swBleManager getConnectedPeripheralsNotConnectedLocally:serviceUUIDStrings
+                                                     callback:callback];
 }
 
 - (void)getDiscoveredPeripherals:(RCTResponseSenderBlock)callback {

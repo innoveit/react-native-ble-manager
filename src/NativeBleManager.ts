@@ -118,7 +118,7 @@ export interface Spec extends TurboModule {
     callback: (error: CallbackError, result: Peripheral[] | null) => void
   ): void;
 
-  getConnectedPeripheralsIncludingUncached(
+  getConnectedPeripheralsNotConnectedLocally(
     serviceUUIDStrings: string[],
     callback: (error: CallbackError, result: Peripheral[] | null) => void
   ): void;

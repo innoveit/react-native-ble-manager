@@ -829,19 +829,27 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
         _ serviceUUIDStrings: [String],
         callback: @escaping RCTResponseSenderBlock
     ) {
-        getConnectedPeripherals(serviceUUIDStrings, includeUncached: false, callback: callback)
+        getConnectedPeripherals(
+            serviceUUIDStrings,
+            onlyNotConnectedLocally: false,
+            callback: callback
+        )
     }
 
-    @objc public func getConnectedPeripheralsIncludingUncached(
+    @objc public func getConnectedPeripheralsNotConnectedLocally(
         _ serviceUUIDStrings: [String],
         callback: @escaping RCTResponseSenderBlock
     ) {
-        getConnectedPeripherals(serviceUUIDStrings, includeUncached: true, callback: callback)
+        getConnectedPeripherals(
+            serviceUUIDStrings,
+            onlyNotConnectedLocally: true,
+            callback: callback
+        )
     }
 
     private func getConnectedPeripherals(
         _ serviceUUIDStrings: [String],
-        includeUncached: Bool,
+        onlyNotConnectedLocally: Bool,
         callback: RCTResponseSenderBlock
     ) {
         SwiftBleManager.log("Get connected peripherals")
@@ -878,14 +886,20 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
 
             serialQueue.sync {
                 for ph in connectedCBPeripherals {
-                    if let peripheral = peripherals[ph.uuidAsString()] {
-                        connectedPeripherals.append(peripheral)
-                    } else {
-                        let peripheral = Peripheral(peripheral: ph)
-                        peripherals[ph.uuidAsString()] = peripheral
-                        if includeUncached {
+                    let peripheralUUID = ph.uuidAsString()
+                    let cachedPeripheral = peripherals[peripheralUUID]
+                    let peripheral = cachedPeripheral ?? Peripheral(peripheral: ph)
+
+                    if cachedPeripheral == nil {
+                        peripherals[peripheralUUID] = peripheral
+                    }
+
+                    if onlyNotConnectedLocally {
+                        if peripheral.instance.state != .connected {
                             connectedPeripherals.append(peripheral)
                         }
+                    } else if cachedPeripheral != nil {
+                        connectedPeripherals.append(peripheral)
                     }
                 }
             }

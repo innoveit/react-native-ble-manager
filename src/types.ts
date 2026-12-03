@@ -103,8 +103,8 @@ export interface StartOptions {
 }
 
 export interface GetConnectedPeripheralsOptions {
-  /** [iOS only] Include newly cached peripherals when filtering by service UUID. Defaults to false. */
-  includeUncached?: boolean;
+  /** [iOS only] Return matching system-connected peripherals that still need an app connection. Defaults to false. */
+  onlyNotConnectedLocally?: boolean;
 }
 
 export interface ConnectOptions {

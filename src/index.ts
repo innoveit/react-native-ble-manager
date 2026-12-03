@@ -624,7 +624,7 @@ class BleManager {
    * > This matches to current Android Bluetooth design specification.
    * 
    * @param serviceUUIDs [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
-   * @param options [iOS only] Pass includeUncached to include newly cached matches on the first service-filtered lookup.
+   * @param options [iOS only] Pass onlyNotConnectedLocally to return system-connected matches that still need an app connection.
    */
   getConnectedPeripherals(
     serviceUUIDs: string[] = [],
@@ -641,10 +641,10 @@ class BleManager {
 
       if (
         Platform.OS === 'ios' &&
-        options.includeUncached === true &&
+        options.onlyNotConnectedLocally === true &&
         serviceUUIDs.length > 0
       ) {
-        BleManagerModule.getConnectedPeripheralsIncludingUncached(
+        BleManagerModule.getConnectedPeripheralsNotConnectedLocally(
           serviceUUIDs,
           callback
         );

@@ -21,7 +21,7 @@ private let _selectors: [Selector] = [
     #selector(SwiftBleManager.writeDescriptor(_:serviceUUID:characteristicUUID:descriptorUUID:message:callback:)),
     #selector(SwiftBleManager.getDiscoveredPeripherals(_:)),
     #selector(SwiftBleManager.getConnectedPeripherals(_:callback:)),
-    #selector(SwiftBleManager.getConnectedPeripheralsIncludingUncached(_:callback:)),
+    #selector(SwiftBleManager.getConnectedPeripheralsNotConnectedLocally(_:callback:)),
     #selector(SwiftBleManager.isPeripheralConnected(_:callback:)),
     #selector(SwiftBleManager.isScanning(_:)),
     #selector(SwiftBleManager.checkState(_:)),
@@ -62,7 +62,7 @@ private let _readDescriptor: (SwiftBleManager) -> ((String, String, String, Stri
 private let _writeDescriptor: (SwiftBleManager) -> ((String, String, String, String, [UInt8], @escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.writeDescriptor(_:serviceUUID:characteristicUUID:descriptorUUID:message:callback:)
 private let _getDiscoveredPeripherals: (SwiftBleManager) -> ((@escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.getDiscoveredPeripherals(_:)
 private let _getConnectedPeripherals: (SwiftBleManager) -> (([String], @escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.getConnectedPeripherals(_:callback:)
-private let _getConnectedPeripheralsIncludingUncached: (SwiftBleManager) -> (([String], @escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.getConnectedPeripheralsIncludingUncached(_:callback:)
+private let _getConnectedPeripheralsNotConnectedLocally: (SwiftBleManager) -> (([String], @escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.getConnectedPeripheralsNotConnectedLocally(_:callback:)
 private let _isPeripheralConnected: (SwiftBleManager) -> ((String, @escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.isPeripheralConnected(_:callback:)
 private let _isScanning: (SwiftBleManager) -> ((@escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.isScanning(_:)
 private let _checkState: (SwiftBleManager) -> ((@escaping RCTResponseSenderBlock) -> Void) = SwiftBleManager.checkState(_:)
