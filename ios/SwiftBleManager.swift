@@ -887,12 +887,8 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
         _ peripheralUUID: String,
         callback: @escaping RCTResponseSenderBlock
     ) {
-
-        if let peripheral = findPeripheral(byUUID: peripheralUUID) {
-            callback([NSNull(), peripheral.instance.state == .connected])
-        } else {
-            callback(["Peripheral not found"])
-        }
+        let isConnected = findPeripheral(byUUID: peripheralUUID)?.instance.state == .connected
+        callback([NSNull(), isConnected])
     }
 
     @objc public func isScanning(_ callback: @escaping RCTResponseSenderBlock) {
