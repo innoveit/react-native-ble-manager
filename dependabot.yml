@@ -2,6 +2,9 @@ version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
+    exclude-paths:
+      - "docs/**"
+      - "example/**"
     schedule:
       interval: "weekly"
     commit-message:
