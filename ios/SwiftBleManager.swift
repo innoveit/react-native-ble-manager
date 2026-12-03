@@ -829,6 +829,29 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
         _ serviceUUIDStrings: [String],
         callback: @escaping RCTResponseSenderBlock
     ) {
+        getConnectedPeripherals(
+            serviceUUIDStrings,
+            onlyNotConnectedLocally: false,
+            callback: callback
+        )
+    }
+
+    @objc public func getConnectedPeripheralsNotConnectedLocally(
+        _ serviceUUIDStrings: [String],
+        callback: @escaping RCTResponseSenderBlock
+    ) {
+        getConnectedPeripherals(
+            serviceUUIDStrings,
+            onlyNotConnectedLocally: true,
+            callback: callback
+        )
+    }
+
+    private func getConnectedPeripherals(
+        _ serviceUUIDStrings: [String],
+        onlyNotConnectedLocally: Bool,
+        callback: RCTResponseSenderBlock
+    ) {
         SwiftBleManager.log("Get connected peripherals")
         var serviceUUIDs: [CBUUID] = []
 
@@ -863,12 +886,20 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
 
             serialQueue.sync {
                 for ph in connectedCBPeripherals {
-                    if let peripheral = peripherals[ph.uuidAsString()] {
+                    let peripheralUUID = ph.uuidAsString()
+                    let cachedPeripheral = peripherals[peripheralUUID]
+                    let peripheral = cachedPeripheral ?? Peripheral(peripheral: ph)
+
+                    if cachedPeripheral == nil {
+                        peripherals[peripheralUUID] = peripheral
+                    }
+
+                    if onlyNotConnectedLocally {
+                        if peripheral.instance.state != .connected {
+                            connectedPeripherals.append(peripheral)
+                        }
+                    } else if cachedPeripheral != nil {
                         connectedPeripherals.append(peripheral)
-                    } else {
-                        peripherals[ph.uuidAsString()] = Peripheral(
-                            peripheral: ph
-                        )
                     }
                 }
             }
