@@ -718,9 +718,8 @@ class BleManager {
    * Check whether BleManager has an active connection to a peripheral.
    *
    * @param peripheralId The id/mac address of the peripheral.
-   * @param _serviceUUIDs Ignored. Retained for compatibility.
    */
-  isPeripheralConnected(peripheralId: string, _serviceUUIDs?: string[]) {
+  isPeripheralConnected(peripheralId: string) {
     return new Promise<boolean>((resolve, reject) => {
       BleManagerModule.isPeripheralConnected(
         peripheralId,
