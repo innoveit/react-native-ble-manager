@@ -1,4 +1,4 @@
-import { EventSubscription, NativeModules } from 'react-native';
+import { EventSubscription, NativeModules, Platform } from 'react-native';
 import {
   BleScanCallbackType,
   BleScanMatchCount,
@@ -716,12 +716,28 @@ class BleManager {
 
   /**
    * Check whether a specific peripheral is connected and return `true` or `false`.
+   * On Android, this checks the connection established by BleManager.
    * 
    * @param peripheralId The id/mac address of the peripheral.
    * @param serviceUUIDs [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
    * @returns
    */
   isPeripheralConnected(peripheralId: string, serviceUUIDs: string[] = []) {
+    if (Platform.OS === 'android') {
+      return new Promise<boolean>((resolve, reject) => {
+        BleManagerModule.isPeripheralConnected(
+          peripheralId,
+          (error: CallbackError, connected: boolean) => {
+            if (error) {
+              reject(error);
+            } else {
+              resolve(connected);
+            }
+          }
+        );
+      });
+    }
+
     return this.getConnectedPeripherals(serviceUUIDs).then((result) => {
       if (result.find((p) => p.id === peripheralId)) {
         return true;

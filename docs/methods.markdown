@@ -559,6 +559,8 @@ BleManager.getDiscoveredPeripherals().then((peripheralsArray) => {
 Check whether a specific peripheral is connected and return `true` or `false`.
 Returns a `Promise` object.
 
+On Android, this returns `true` only when BleManager has an active connection to the peripheral. A peripheral connected to the phone by another app can appear in `getConnectedPeripherals()` while this method returns `false`.
+
 **Arguments**
 
 - `peripheralId` - `String` - The id/mac address of the peripheral.

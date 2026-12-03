@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -938,13 +939,20 @@ public class BleManager extends NativeBleManagerSpec {
     }
 
     @Override
+    @ReactMethod
     public void isPeripheralConnected(String deviceUUID, Callback callback) {
         BleLog.d(LOG_TAG, "Checking connection state for: " + deviceUUID);
-        Peripheral peripheral = peripherals.get(deviceUUID);
-        if (peripheral != null) {
-            callback.invoke(null, peripheral.isConnected());
-        } else
-            callback.invoke("Peripheral not found");
+        if (getBluetoothAdapter() == null) {
+            callback.invoke("No bluetooth support");
+            return;
+        }
+
+        String address = deviceUUID == null ? null : deviceUUID.toUpperCase(Locale.ROOT);
+        Peripheral peripheral;
+        synchronized (peripherals) {
+            peripheral = peripherals.get(address);
+        }
+        callback.invoke(null, peripheral != null && peripheral.isConnected());
     }
 
     @SuppressLint("MissingPermission")
