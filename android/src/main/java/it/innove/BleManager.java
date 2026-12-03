@@ -916,6 +916,12 @@ public class BleManager extends NativeBleManagerSpec {
         callback.invoke(null, map);
     }
 
+    @Override
+    @ReactMethod
+    public void getConnectedPeripheralsIncludingUncached(ReadableArray serviceUUIDs, Callback callback) {
+        getConnectedPeripherals(serviceUUIDs, callback);
+    }
+
     @SuppressLint("MissingPermission")
     @ReactMethod
     public void getConnectedPeripherals(ReadableArray serviceUUIDs, Callback callback) {
@@ -935,12 +941,6 @@ public class BleManager extends NativeBleManagerSpec {
             map.pushMap(jsonBundle);
         }
         callback.invoke(null, map);
-    }
-
-    @Override
-    @ReactMethod
-    public void getConnectedPeripheralsIncludingUncached(ReadableArray serviceUUIDs, Callback callback) {
-        getConnectedPeripherals(serviceUUIDs, callback);
     }
 
     @Override
