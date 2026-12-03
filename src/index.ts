@@ -715,19 +715,22 @@ class BleManager {
   }
 
   /**
-   * Check whether a specific peripheral is connected and return `true` or `false`.
-   * 
+   * Check whether BleManager has an active connection to a peripheral.
+   *
    * @param peripheralId The id/mac address of the peripheral.
-   * @param serviceUUIDs [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
-   * @returns
    */
-  isPeripheralConnected(peripheralId: string, serviceUUIDs: string[] = []) {
-    return this.getConnectedPeripherals(serviceUUIDs).then((result) => {
-      if (result.find((p) => p.id === peripheralId)) {
-        return true;
-      } else {
-        return false;
-      }
+  isPeripheralConnected(peripheralId: string) {
+    return new Promise<boolean>((resolve, reject) => {
+      BleManagerModule.isPeripheralConnected(
+        peripheralId,
+        (error: CallbackError, connected: boolean) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve(connected);
+          }
+        }
+      );
     });
   }
 

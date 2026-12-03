@@ -554,23 +554,22 @@ BleManager.getDiscoveredPeripherals().then((peripheralsArray) => {
 
 ---
 
-### isPeripheralConnected(peripheralId, serviceUUIDs)
+### isPeripheralConnected(peripheralId)
 
-Check whether a specific peripheral is connected and return `true` or `false`.
-Returns a `Promise` object.
+Returns a promise that resolves to `true` when BleManager has an active connection to the peripheral. A peripheral connected to the phone by another app can appear in `getConnectedPeripherals()` while this method returns `false`.
+
+**Breaking change**
+
+Replace `isPeripheralConnected(peripheralId, serviceUUIDs)` with `isPeripheralConnected(peripheralId)` to check your app's connection. On iOS, use `getConnectedPeripherals(serviceUUIDs)` to query connections by service.
 
 **Arguments**
 
 - `peripheralId` - `String` - The id/mac address of the peripheral.
-- `serviceUUIDs` - `String[]` - [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
 
 **Examples**
 
 ```js
-BleManager.isPeripheralConnected(
-  "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
-  []
-).then((isConnected) => {
+BleManager.isPeripheralConnected("XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX").then((isConnected) => {
   if (isConnected) {
     console.log("Peripheral is connected!");
   } else {

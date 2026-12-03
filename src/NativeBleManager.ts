@@ -120,7 +120,7 @@ export interface Spec extends TurboModule {
 
   isPeripheralConnected(
     peripheralUUID: string,
-    callback: (error: Peripheral[]) => void
+    callback: (error: CallbackError, connected: boolean) => void
   ): void;
 
   isScanning(callback: (error: CallbackError, status: boolean) => void): void;
