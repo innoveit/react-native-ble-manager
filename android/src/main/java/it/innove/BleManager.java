@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -947,7 +946,7 @@ public class BleManager extends NativeBleManagerSpec {
             return;
         }
 
-        String address = deviceUUID == null ? null : deviceUUID.toUpperCase(Locale.ROOT);
+        String address = deviceUUID == null ? null : deviceUUID.toUpperCase();
         Peripheral peripheral;
         synchronized (peripherals) {
             peripheral = peripherals.get(address);
