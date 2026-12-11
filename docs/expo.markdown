@@ -9,21 +9,28 @@ nav_order: 4
 
 You can use the library in Expo via a [development build](https://docs.expo.dev/develop/development-builds/introduction/).
 
-Since Expo 52, it is possible to make full use of the new architecture of React Native and thus version 12.x of the library.
+React Native BLE Manager 14.x requires React Native's New Architecture. Enable it in your Expo project if your SDK does not enable it by default.
 
 ---
 
-To help configure the app, we added a plugin from version 12.1.x, add the configuration in the `app.json` file
+Add the config plugin to `app.json`.
 
-```js
+```json
 {
-    ...
-    "plugins" : [
-        ...
-        ["react-native-ble-manager", { options }]
-    ],
+  "expo": {
+    "plugins": [
+      [
+        "react-native-ble-manager",
+        {
+          "bluetoothAlwaysPermission": "Allow $(PRODUCT_NAME) to connect to Bluetooth devices"
+        }
+      ]
+    ]
+  }
 }
 ```
+
+After adding or changing the plugin configuration, regenerate any existing native projects with [Expo Prebuild](https://docs.expo.dev/workflow/continuous-native-generation/) and rebuild your development build.
 
 **Options**
 
@@ -32,5 +39,5 @@ To help configure the app, we added a plugin from version 12.1.x, add the config
 | Android | `neverForLocation` | `Boolean` | `false` | The BLE is not used for location |
 | Android | `companionDeviceEnabled` | `Boolean` | `false` | You are using the companion device |
 | Android | `isBleRequired` | `Boolean` | `false` | The app require the BLE to work |
-| iOS | `bluetoothAlwaysPermission` | `String | Boolean` | `'Allow $(PRODUCT_NAME) to connect to bluetooth devices'`  | The reason you use the BLE |
+| iOS | `bluetoothAlwaysPermission` | `string` or `false` | `'Allow $(PRODUCT_NAME) to connect to bluetooth devices'` | The Bluetooth usage message. Set to `false` to skip setting it in the plugin. |
 

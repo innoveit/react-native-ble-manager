@@ -65,7 +65,7 @@ Update your manifest file
 ...
 ```
 
-If you need communication while the app is not in the foreground you need the `ACCESS_BACKGROUND_LOCATION` permission.
+If your app discovers Bluetooth devices from a service on Android 10 or 11 (API 29–30), declare and request `ACCESS_BACKGROUND_LOCATION` as well.
 
 If you are working with Beacons remove the `android:usesPermissionFlags="neverForLocation"`.
 
@@ -106,8 +106,6 @@ async function requestBluetoothPermissions() {
 
 Update the Info.plist file.
 
-In iOS >= 13 you need to add the `NSBluetoothAlwaysUsageDescription` string key.
+Add the `NSBluetoothAlwaysUsageDescription` string key with a message explaining how your app uses Bluetooth.
 
-If the deployment target is earlier than iOS 13, you also need to add the `NSBluetoothPeripheralUsageDescription` string key.
-
-For background use you need to add `central-peripheral` in `UIBackgroundModes` key. Refer to the [documentation](https://developer.apple.com/documentation/xcode/configuring-background-execution-modes/).
+To enable Bluetooth LE central operations in the background, add `bluetooth-central` to the `UIBackgroundModes` array. Refer to the [Apple documentation](https://developer.apple.com/documentation/bundleresources/information-property-list/uibackgroundmodes).
