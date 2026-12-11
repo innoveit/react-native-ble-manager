@@ -5,8 +5,8 @@
 
 | Version  | Supported          |
 | -------- | ------------------ |
-| 11.x.x   | :white_check_mark: |
-| < 10.x   | :x:                |
+| 14.x     | :white_check_mark: |
+| < 14.x   | :x:                |
 
 
 ## Reporting a Vulnerability

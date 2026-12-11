@@ -518,8 +518,7 @@ BleManager.retrieveServices("XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX").then(
 
 ### getConnectedPeripherals(serviceUUIDs, options)
 
-Return the connected peripherals.
-Returns a `Promise` object.
+Returns a promise that resolves to the connected peripherals. On iOS, omit `serviceUUIDs` or pass an empty list to list the peripherals connected through BleManager.
 > In Android, Peripherals "advertising" property can be not set!
 > Will be available if peripheral was found through scan before connect. This matches to current Android Bluetooth design specification.
 
@@ -527,7 +526,7 @@ Returns a `Promise` object.
 
 - `serviceUUIDs` - `String[]` - [iOS only] Optional, only retrieve peripherals with these services. Ignored in Android.
 
-- `options.onlyNotConnectedLocally` - `boolean` - [iOS only] Optional. With a non-empty service UUID list, set this to `true` to return matching peripherals connected to the system that still need a connection from the app. A matching peripheral can appear on the first lookup. The library caches each matching peripheral so you can pass its ID to `connect`. After the app connects, the peripheral appears in `getConnectedPeripherals()` and is excluded from this filtered result. Defaults to `false`. An empty service UUID list keeps its existing behavior.
+- `options.onlyNotConnectedLocally` - `boolean` - [iOS only, since v14.1.0] Optional. With a non-empty service UUID list, set this to `true` to return matching peripherals connected to the system that still need a connection from the app. A matching peripheral can appear on the first lookup. The library caches each matching peripheral so you can pass its ID to `connect`. After the app connects, the peripheral appears in `getConnectedPeripherals()` and is excluded from this filtered result. Defaults to `false`. With an empty service UUID list, the result lists the peripherals connected through BleManager.
 
 **Examples**
 
@@ -563,11 +562,11 @@ BleManager.getDiscoveredPeripherals().then((peripheralsArray) => {
 
 ### isPeripheralConnected(peripheralId)
 
-Returns a promise that resolves to `true` when BleManager has an active connection to the peripheral. A peripheral connected to the phone by another app can appear in `getConnectedPeripherals()` while this method returns `false`.
+Returns a promise that resolves to `true` when BleManager has an active connection to the peripheral. A peripheral connected only by another app can appear in the system connection query below while this method returns `false`.
 
 **Breaking change in [v14.0.0]({{ '/changelog/' | relative_url }}#release-v1400)**
 
-Replace `isPeripheralConnected(peripheralId, serviceUUIDs)` with `isPeripheralConnected(peripheralId)` to check your app's connection. To query system-connected peripherals, use `getConnectedPeripherals(serviceUUIDs)` on iOS or `getConnectedPeripherals()` on Android.
+Replace `isPeripheralConnected(peripheralId, serviceUUIDs)` with `isPeripheralConnected(peripheralId)` to check your app's connection. To query system-connected peripherals, pass a non-empty list of service UUIDs to `getConnectedPeripherals(serviceUUIDs)` on iOS, or call `getConnectedPeripherals()` on Android.
 
 **Arguments**
 

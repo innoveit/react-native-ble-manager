@@ -9,9 +9,13 @@ nav_order: 100
 
 To read all the details go to the [Github Releases section](https://github.com/innoveit/react-native-ble-manager/releases).
 
+## Release v14.1.0
+
+- **iOS:** Pass `{ onlyNotConnectedLocally: true }` to `getConnectedPeripherals(serviceUUIDs, options)` with a non-empty list of service UUIDs to find system-connected peripherals that still need an app connection. See [#1468](https://github.com/innoveit/react-native-ble-manager/pull/1468).
+
 ## Release v14.0.0
 
-- **Breaking change (Android and iOS):** `isPeripheralConnected(peripheralId)` now checks the connection held by BleManager. It returns `false` for unknown peripherals and for peripherals connected only by another app. Remove the `serviceUUIDs` argument when checking your app's connection. To query system-connected peripherals, use `getConnectedPeripherals(serviceUUIDs)` on iOS or `getConnectedPeripherals()` on Android. See [#1470](https://github.com/innoveit/react-native-ble-manager/pull/1470).
+- **Breaking change (Android and iOS):** `isPeripheralConnected(peripheralId)` now checks the connection held by BleManager. It returns `false` for unknown peripherals and for peripherals connected only by another app. Remove the `serviceUUIDs` argument when checking your app's connection. To query system-connected peripherals, pass a non-empty list of service UUIDs to `getConnectedPeripherals(serviceUUIDs)` on iOS, or call `getConnectedPeripherals()` on Android. See [#1470](https://github.com/innoveit/react-native-ble-manager/pull/1470).
 - **Android:** The library now reads `compileSdkVersion` and `targetSdkVersion` from the root Gradle project, with `compileSdk` and `targetSdk` as fallbacks. This fixes release builds with the React Native 0.89 Android template. See [#1471](https://github.com/innoveit/react-native-ble-manager/pull/1471).
 
 ## Release v13.0.x
