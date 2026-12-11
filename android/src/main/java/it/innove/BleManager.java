@@ -916,6 +916,12 @@ public class BleManager extends NativeBleManagerSpec {
         callback.invoke(null, map);
     }
 
+    @Override
+    @ReactMethod
+    public void getConnectedPeripheralsNotConnectedLocally(ReadableArray serviceUUIDs, Callback callback) {
+        getConnectedPeripherals(serviceUUIDs, callback);
+    }
+
     @SuppressLint("MissingPermission")
     @ReactMethod
     public void getConnectedPeripherals(ReadableArray serviceUUIDs, Callback callback) {

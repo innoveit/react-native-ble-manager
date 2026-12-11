@@ -20,6 +20,7 @@ __attribute__((objc_runtime_name("_TtC12RNBleManager15SwiftBleManager")))
 - (void)writeDescriptor:(NSString *)peripheralUUID serviceUUID:(NSString *)serviceUUID characteristicUUID:(NSString *)characteristicUUID descriptorUUID:(NSString *)descriptorUUID message:(NSArray<NSNumber *> *)message callback:(RCTResponseSenderBlock)callback;
 - (void)getDiscoveredPeripherals:(RCTResponseSenderBlock)callback;
 - (void)getConnectedPeripherals:(NSArray<NSString *> *)serviceUUIDStrings callback:(RCTResponseSenderBlock)callback;
+- (void)getConnectedPeripheralsNotConnectedLocally:(NSArray<NSString *> *)serviceUUIDStrings callback:(RCTResponseSenderBlock)callback;
 - (void)isPeripheralConnected:(NSString *)peripheralUUID callback:(RCTResponseSenderBlock)callback;
 - (void)isScanning:(RCTResponseSenderBlock)callback;
 - (void)checkState:(RCTResponseSenderBlock)callback;
